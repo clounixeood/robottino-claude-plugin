@@ -1,0 +1,16 @@
+{
+  "name": "robottino",
+  "owner": {
+    "name": "Robottino",
+    "url": "https://www.robottino.ai"
+  },
+  "description": "Robottino cloud phone system for Claude Code: a connector to your account and skills to integrate the Robottino API.",
+  "plugins": [
+    {
+      "name": "robottino",
+      "source": "./plugins/robottino",
+      "description": "Manage your Robottino phone system from Claude (calls, queues, operators, numbers, campaigns, messages, reports) and build integrations with its API, webhooks and live call audio.",
+      "version": "1.0.0"
+    }
+  ]
+}
