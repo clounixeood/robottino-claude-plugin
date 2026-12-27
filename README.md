@@ -10,8 +10,9 @@ Manage your [Robottino](https://www.robottino.ai) cloud phone system from Claude
 
 ## Requirements
 
-A Robottino account and an API key: in the portal open **Chiavi API** (API keys) and create one. Customer keys act on
-their own account; wholesale keys manage their customers and can act inside one of them.
+A Robottino account. Claude and ChatGPT sign in with OAuth on your portal; Claude Code uses an API key: in the portal
+open **Chiavi API** (API keys) and create one. Customer accounts act on themselves; wholesale accounts manage their
+customers and can act inside one of them.
 
 ## Claude Code
 
@@ -38,8 +39,9 @@ claude mcp add --transport http robottino https://api.robottino.ai/mcp --header 
 
 ## Claude (web, desktop, mobile) and ChatGPT
 
-Add a custom connector with the address `https://api.robottino.ai/mcp/<your API key>`. Keep that address private: it
-contains your key. You can revoke the key any time from the portal.
+Add a custom connector with the address `https://api.robottino.ai/mcp` (a wholesaler's customers: their own API host,
+shown on the portal's **Chiavi API** page). Claude or ChatGPT opens your Robottino portal: sign in and approve. To remove
+the access, revoke the key named after the app on the **Chiavi API** page.
 
 ## What the connector can do
 
