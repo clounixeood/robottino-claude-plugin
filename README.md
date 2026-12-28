@@ -1,61 +1,61 @@
 # Robottino for Claude
 
-Manage your [Robottino](https://www.robottino.ai) cloud phone system from Claude, and build integrations with its API.
+Run your [Robottino](https://www.robottino.ai) cloud phone system from Claude: live calls, queues, operators, opening
+hours, messages and reports.
 
-- **Connector (MCP)**: ask in your own words — "which operators are online?", "how many calls did we miss yesterday on
-  the Support queue?", "add these 200 contacts to the spring campaign and start it", "turn on holiday mode" — and Claude
-  acts on your account through the Robottino API, with the permissions of your API key.
-- **Skills** for developers: API basics, webhooks with signature verification, CRM integration (click-to-call, screen
-  pop, call logging), live call audio over WebSocket, campaign imports, wholesale billing and provisioning.
+Robottino is a cloud phone system for call centers and businesses. Ask in your own words — "which operators are online?",
+"how many calls did we miss yesterday on the Support queue?", "add a closure on 6 January to Office hours", "turn on
+holiday mode" — and Claude acts on your account through the official Robottino API.
+
+## What it can do
+
+- See what is happening now: calls in progress, callers waiting in each queue, operators online, in a call or paused.
+- Read call history and reports: calls received, answered and missed, waiting and talking times, per day, queue or
+  operator.
+- Manage operators, queues, numbers, switches and opening hours (for example holiday closures or "holiday mode").
+- Read WhatsApp and SMS conversations and reply to one person at a time.
+- Wholesalers: manage customers, their credit and price lists, and read their usage.
+
+## Messages and calls
+
+- Messages go to **one recipient per call**, from the account's own WhatsApp or SMS sender, shown to the recipient as
+  the business. There is no bulk sending: the connector does not take lists of numbers or e-mail addresses and cannot
+  load contacts into campaigns or start campaigns.
+- Calls are placed one at a time from one of the account's operators (click-to-call).
+- Only send messages to people who have a relationship with your business and agreed to be contacted.
+
+## Recordings and other people
+
+- The connector cannot record, listen to or transcribe calls, and has no access to recordings or live call audio.
+- Operator status and figures concern the account's own staff, who sign in to the Robottino operator panel and see
+  their own status there.
 
 ## Requirements
 
-A Robottino account. Claude and ChatGPT sign in with OAuth on your portal; Claude Code uses an API key: in the portal
-open **Chiavi API** (API keys) and create one. Customer accounts act on themselves; wholesale accounts manage their
-customers and can act inside one of them.
+A Robottino account (customer or wholesaler). When you connect, Claude opens your Robottino portal: sign in and approve.
+Only the account owner and its managers can approve; operators and agencies cannot. Sending messages and placing calls
+use the account's credit. To remove the access, revoke the key named after the app on the portal's **Chiavi API** page.
+
+## Claude (web, desktop, mobile)
+
+Add the connector from the directory, or as a custom connector with the address `https://api.robottino.ai/mcp`
+(a wholesaler's customers: their own API host, shown on the portal's **Chiavi API** page).
 
 ## Claude Code
-
-```bash
-export ROBOTTINO_TOKEN="rbt_..."   # your API key
-claude
-```
-
-Then, inside Claude Code:
 
 ```
 /plugin marketplace add clounixeood/robottino-claude-plugin
 /plugin install robottino@robottino
 ```
 
-Using a wholesaler's own API host? Also set `ROBOTTINO_MCP_URL`, e.g. `https://api.example.com/mcp` (the exact address is
-on your portal's **Chiavi API** page).
-
-Connector only, without the skills:
-
-```bash
-claude mcp add --transport http robottino https://api.robottino.ai/mcp --header "Authorization: Bearer $ROBOTTINO_TOKEN"
-```
-
-## Claude (web, desktop, mobile) and ChatGPT
-
-Add a custom connector with the address `https://api.robottino.ai/mcp` (a wholesaler's customers: their own API host,
-shown on the portal's **Chiavi API** page). Claude or ChatGPT opens your Robottino portal: sign in and approve. To remove
-the access, revoke the key named after the app on the **Chiavi API** page.
-
-## What the connector can do
-
-Every endpoint of the [Robottino API](https://docs.robottino.ai) the key may use is a tool: live calls, queues and
-operators; call history and reports; operators, queues, numbers, switches and opening hours; campaigns, lists and
-leads; phonebook; SMS and WhatsApp; charges; for wholesale keys, customers, credit, price lists and usage. Reading tools
-are marked read-only and deleting ones destructive, so Claude asks before actions that change things or cost credit
-(calls, messages), according to your permission settings.
+Then run `/mcp` and sign in to Robottino. The plugin also adds skills for developers: API basics, webhooks with
+signature verification, CRM integration and wholesale billing.
 
 ## Security and privacy
 
-- The connector calls the same API as your integrations, with the same key checks, permissions and rate limits.
+- The connector calls the same API as your integrations, with the same permissions and rate limits.
 - Robottino does not store your conversations with Claude; it only receives the API calls the connector makes.
-- Privacy policy: https://www.robottino.ai/en/privacy/
+- Privacy policy: https://www.robottino.ai/en/privacy/ — Terms: https://www.robottino.ai/en/terms/
 
 ## Support
 

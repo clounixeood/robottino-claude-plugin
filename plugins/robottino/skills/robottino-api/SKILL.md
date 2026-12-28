@@ -42,12 +42,12 @@ customer's own systems read and drive it.
 | Area | Endpoints |
 |---|---|
 | Live | `GET /live/calls`, `DELETE /live/calls/{id}`, `GET /live/queues`, `GET /live/operators` |
-| Calls | `GET /calls`, `GET /calls/{id}`, `POST /calls` (click-to-call), audio WebSocket `/calls/{id}/audio` |
+| Calls | `GET /calls`, `GET /calls/{id}`, `POST /calls` (click-to-call) |
 | Operators | `GET/POST /operators`, `GET/PATCH/DELETE /operators/{id}`, `PATCH /operators/{id}/status` |
 | Queues | `GET/POST /queues`, `GET/PATCH/DELETE /queues/{id}`, `POST/DELETE /queues/{id}/operators` |
 | Numbers & routing | `GET /numbers`, `PATCH /numbers/{id}`, `GET/PATCH /switches/{id}`, `GET/PATCH /time-conditions/{id}`, closures |
 | Messages | `POST /sms`, `POST /whatsapp`, `GET /conversations`, `GET /conversations/{id}/messages` |
-| Campaigns | `GET /campaigns`, `PATCH /campaigns/{id}`, lists and leads |
+| Campaigns | `GET /campaigns`, `GET /campaigns/{id}`, `GET /lists`, `GET /leads` |
 | Phonebook | `GET /phonebooks`, `GET/POST /contacts`, `GET/PATCH/DELETE /contacts/{id}` |
 | Reports | `GET /reports/calls`, `GET /reports/queues`, `GET /reports/operators` |
 | Billing | `GET /charges`, `GET /charges/{id}` |

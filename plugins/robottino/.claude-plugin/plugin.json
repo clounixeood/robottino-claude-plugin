@@ -1,23 +1,14 @@
 {
   "name": "robottino",
   "displayName": "Robottino",
-  "version": "1.0.0",
-  "description": "Manage your Robottino cloud phone system from Claude and build integrations with its API: calls, queues, operators, numbers, campaigns, SMS and WhatsApp, reports, webhooks, live call audio and wholesale billing.",
+  "version": "1.1.0",
+  "description": "Run your Robottino cloud phone system from Claude: live calls, queues, operators, opening hours, messages and reports.",
   "author": {
     "name": "Robottino",
     "url": "https://www.robottino.ai"
   },
-  "homepage": "https://docs.robottino.ai",
+  "homepage": "https://www.robottino.ai",
+  "repository": "https://github.com/clounixeood/robottino-claude-plugin",
   "license": "MIT",
-  "keywords": [
-    "robottino",
-    "voip",
-    "telephony",
-    "call center",
-    "pbx",
-    "sms",
-    "whatsapp",
-    "crm"
-  ],
-  "repository": "https://github.com/clounixeood/robottino-claude-plugin"
+  "keywords": ["robottino", "voip", "telephony", "call center", "pbx", "crm"]
 }

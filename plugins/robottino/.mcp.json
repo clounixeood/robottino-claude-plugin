@@ -2,10 +2,7 @@
   "mcpServers": {
     "robottino": {
       "type": "http",
-      "url": "${ROBOTTINO_MCP_URL:-https://api.robottino.ai/mcp}",
-      "headers": {
-        "Authorization": "Bearer ${ROBOTTINO_TOKEN}"
-      }
+      "url": "https://api.robottino.ai/mcp"
     }
   }
 }

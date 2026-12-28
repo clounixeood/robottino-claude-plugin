@@ -9,8 +9,8 @@
     {
       "name": "robottino",
       "source": "./plugins/robottino",
-      "description": "Manage your Robottino phone system from Claude (calls, queues, operators, numbers, campaigns, messages, reports) and build integrations with its API, webhooks and live call audio.",
-      "version": "1.0.0"
+      "description": "Run your Robottino cloud phone system from Claude: live calls, queues, operators, opening hours, messages and reports.",
+      "version": "1.1.0"
     }
   ]
 }

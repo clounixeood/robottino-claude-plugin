@@ -1,6 +1,6 @@
 ---
 name: robottino-crm-integration
-description: Integrate the Robottino phone system with a CRM or business app - click-to-call from the CRM, open the customer's record when a call arrives (screen pop), log every call with outcome and recording, sync contacts to the Robottino phonebook, set operators available/paused. Use when connecting Robottino to Salesforce, HubSpot, Zoho, Pipedrive, a custom CRM or a helpdesk.
+description: Integrate the Robottino phone system with a CRM or business app - click-to-call from the CRM, open the customer's record when a call arrives (screen pop), log every call with its outcome, sync contacts to the Robottino phonebook, set operators available/paused. Use when connecting Robottino to Salesforce, HubSpot, Zoho, Pipedrive, a custom CRM or a helpdesk.
 ---
 
 # Integrating Robottino with a CRM
@@ -38,10 +38,6 @@ Keep the Robottino phonebook in sync so callers show up by name: `GET /v1/contac
 ## Operator state from the CRM
 
 `PATCH /v1/operators/{id}/status` with `{ "paused": true|false }`; who is doing what now: `GET /v1/live/operators`.
-
-## Outbound campaigns from the CRM
-
-Push leads into a campaign list (see `robottino-campaigns`); results come back with `operator.call_outcome`.
 
 ## Tips
 
