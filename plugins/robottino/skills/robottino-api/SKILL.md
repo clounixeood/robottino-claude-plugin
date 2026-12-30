@@ -41,7 +41,7 @@ customer's own systems read and drive it.
 
 | Area | Endpoints |
 |---|---|
-| Live | `GET /live/calls`, `DELETE /live/calls/{id}`, `GET /live/queues`, `GET /live/operators` |
+| Live | `GET /live/queues` (callers waiting and talking in each queue, as counts) |
 | Calls | `GET /calls`, `GET /calls/{id}`, `POST /calls` (click-to-call) |
 | Operators | `GET/POST /operators`, `GET/PATCH/DELETE /operators/{id}`, `PATCH /operators/{id}/status` |
 | Queues | `GET/POST /queues`, `GET/PATCH/DELETE /queues/{id}`, `POST/DELETE /queues/{id}/operators` |
@@ -49,12 +49,12 @@ customer's own systems read and drive it.
 | Messages | `POST /sms`, `POST /whatsapp`, `GET /conversations`, `GET /conversations/{id}/messages` |
 | Campaigns | `GET /campaigns`, `GET /campaigns/{id}`, `GET /lists`, `GET /leads` |
 | Phonebook | `GET /phonebooks`, `GET/POST /contacts`, `GET/PATCH/DELETE /contacts/{id}` |
-| Reports | `GET /reports/calls`, `GET /reports/queues`, `GET /reports/operators` |
+| Reports | `GET /reports/calls` (in total, per day or per queue), `GET /reports/queues` |
 | Billing | `GET /charges`, `GET /charges/{id}` |
 | Wholesale | `GET/POST /customers`, `GET/PATCH /customers/{id}`, `GET/POST /customers/{id}/credit`, `GET /price-lists`, `GET /usage` |
 
 ## Good practice
 
-- Calls that send SMS/WhatsApp or start calls cost the customer credit: confirm with the user before running them in bulk.
+- Send a message or start a call only when the user asks, to one recipient at a time; each one costs the customer credit.
 - Handle `noCredit` (402) and `operatorUnavailable` (409) explicitly in integrations.
 - For events (a call arrived, was answered, missed…) use webhooks rather than polling: see the `robottino-webhooks` skill.

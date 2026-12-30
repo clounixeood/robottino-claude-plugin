@@ -1,8 +1,8 @@
 {
   "name": "robottino",
   "displayName": "Robottino",
-  "version": "1.1.0",
-  "description": "Run your Robottino cloud phone system from Claude: live calls, queues, operators, opening hours, messages and reports.",
+  "version": "1.2.0",
+  "description": "Run your Robottino cloud phone system from Claude: queues, operators, numbers, opening hours, messages and reports.",
   "author": {
     "name": "Robottino",
     "url": "https://www.robottino.ai"

@@ -37,7 +37,7 @@ Keep the Robottino phonebook in sync so callers show up by name: `GET /v1/contac
 
 ## Operator state from the CRM
 
-`PATCH /v1/operators/{id}/status` with `{ "paused": true|false }`; who is doing what now: `GET /v1/live/operators`.
+`PATCH /v1/operators/{id}/status` with `{ "paused": true|false }`.
 
 ## Tips
 

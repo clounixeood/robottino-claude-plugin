@@ -13,12 +13,11 @@ and an optional body template. Each webhook has its own **signing secret**, show
 
 - Calls: `call.inbound`, `call.ended`, `call.missed`, `call.limit_reached`
 - Queues: `queue.call_inbound`, `queue.call_answered`, `queue.call_abandoned`, `queue.call_timeout`, `queue.call_full`
-- Operators: `operator.login`, `operator.logout`, `operator.pause`, `operator.available`, `operator.call_ringing`,
-  `operator.call_answer`, `operator.call_missed`, `operator.call_outbound`, `operator.call_outbound_answered`,
-  `operator.call_transferred`, `operator.call_outcome`, `operator.call_conversion`
+- Operators' calls: `operator.call_ringing`, `operator.call_answer`, `operator.call_missed`, `operator.call_outbound`,
+  `operator.call_outbound_answered`, `operator.call_transferred`, `operator.call_outcome`, `operator.call_conversion`
 - IVR: `ivr.call_inbound`, `ivr.button_pressed`, `ivr.no_input`
 - Others: `feedback.completed`, `callback.requested`, `chat.admin_message`, `whatsapp.message`,
-  `whatsapp.template_status`, `user.login`, `user.export`, `advertising.*`
+  `whatsapp.template_status`, `advertising.*`
 
 The payload carries objects such as `event`, `client`, `call`, `contact`, `queue`, `operator`, `outcome`, `ivr`
 (which ones depends on the event; the portal shows an example payload for each event). Operators can have custom
