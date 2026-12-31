@@ -1,40 +1,81 @@
 # Robottino for Claude
 
-Run your [Robottino](https://www.robottino.ai) cloud phone system from Claude: queues, operators, numbers, opening hours,
-messages and reports.
+Run your [Robottino](https://www.robottino.ai) cloud phone system from Claude: read calls and reports, change queues,
+operators, numbers and opening hours, send SMS and WhatsApp messages and, for wholesalers, manage customers and their
+credit.
 
 Robottino is a cloud phone system for call centers and businesses. Ask in your own words — "how many callers are waiting?",
 "how many calls did we miss yesterday on the Support queue?", "add a closure on 6 January to Office hours", "turn on
 holiday mode" — and Claude acts on your account through the official Robottino API.
 
-## What it can do
+## What it reads
 
-- See how many callers are waiting or talking in each queue right now.
-- Read call history and reports: calls received, answered and missed, waiting and talking times, in total, per day or
-  per queue.
-- Manage operators, queues, numbers, switches and opening hours (for example holiday closures or "holiday mode").
-- Read WhatsApp and SMS conversations and reply to one person at a time.
-- Wholesalers: manage customers, their credit and price lists, and read their usage.
+- How many callers are waiting or talking in each queue right now.
+- Call history and reports: calls received, answered and missed, waiting and talking times, in total, per day or per
+  queue.
+- Queues, operators (name, extension, email, settings), numbers, switches, opening hours, campaigns, lead lists,
+  phonebooks and contacts.
+- WhatsApp and SMS conversations and their messages.
+- Charges to the account; wholesalers also their customers, their credit, price lists and usage.
 
-## Messages and calls
+## What it can do in your name
 
-- Messages go to **one recipient per call**, from the account's own WhatsApp number, or for SMS from one of its
-  verified senders (without one, from a generic number). There is no bulk sending: no tool sends to more than one
-  recipient, and the connector cannot add people to campaigns, put them back to be called, or start campaigns.
-- Calls are placed one at a time from one of the account's operators (click-to-call).
-- Only send messages to people who have a relationship with your business and agreed to be contacted.
+Each of these runs as soon as Claude calls the tool, with the access of the person who approved the connector.
 
-## Recordings and other people
+**Send**
 
-- The connector cannot record, listen to or transcribe calls, and has no access to recordings or live call audio.
-- It does not watch the account's operators: there is no live view of what each operator is doing and no
-  per-operator report. It can pause an operator or make one available, as a manager does from the portal.
+- An SMS or a WhatsApp message to one person (one recipient per tool call). SMS go out from one of the account's
+  verified senders, or from a generic number when it has none; WhatsApp messages from the account's WhatsApp number.
+  Both are charged to the account's credit like the ones sent from the portal.
+- A call (click-to-call): an operator's phone rings first, then the number is dialled. It is charged like any call.
+- Wholesalers: an email to a new customer's owner to choose a password, and an email to a customer's owners when
+  their credit is topped up, when asked.
+
+**Change**
+
+- Where each number's calls go, opening hours, closing days and switches (for example "holiday mode").
+- Queues: create or change them, add or remove their operators.
+- Operators: create or change them, pause an operator or make one available.
+- Contacts: create or change them.
+
+**Delete**
+
+- Operators, queues and contacts.
+- A lead of a campaign list.
+- A closing day, and an operator from a queue.
+
+Deleting cannot be undone. An operator or queue that a number, voice menu or other destination still sends calls to
+is not deleted (the answer lists what uses it).
+
+**Pay and credit**
+
+- Messages, calls and coverage checks (Italian addresses: fiber, ADSL, FWA, when the account has turned it on) are
+  charged to the account's credit.
+- Wholesalers: top up a customer's credit or adjust it up or down, and change the price list or flat plan a customer
+  is charged with (a different plan ends the current one at once). No invoice is issued.
+
+**Access**
+
+- Creating an operator returns the password of its phone (SIP) account. Changing an operator can change what it may
+  do in its panel; turning one off signs it out and stops its phone.
+- Wholesalers: creating a customer creates its owner's sign-in; turning a customer off signs out everyone in it and
+  stops its queues; turning it on brings everything back. Customers cannot be deleted from here.
+
+## What it does not do
+
+- No bulk sending: every message goes to one recipient, and the connector cannot add people to campaigns or lists,
+  put them back to be called, or start campaigns.
+- No recordings: it cannot record, listen to or transcribe calls, and has no access to recordings or live call audio.
+- It does not show what each operator is doing: not whether an operator is on pause, not its calls or talking time,
+  not which operator handled a call or wrote a message.
+
+Only send messages to people who have a relationship with your business and agreed to be contacted.
 
 ## Requirements
 
 A Robottino account (customer or wholesaler). When you connect, Claude opens your Robottino portal: sign in and approve.
-Only the account owner and its managers can approve; operators and agencies cannot. Sending messages and placing calls
-use the account's credit. To remove the access, revoke the key named after the app on the portal's **Chiavi API** page.
+The account's users can approve; operators, agencies and sub-agencies cannot. To remove the access, revoke the key
+named after the app on the portal's **Chiavi API** page.
 
 ## Claude (web, desktop, mobile)
 
@@ -54,7 +95,8 @@ signature verification, CRM integration and wholesale billing.
 ## Security and privacy
 
 - The connector calls the same API as your integrations, with the same permissions and rate limits.
-- Robottino does not store your conversations with Claude; it only receives the API calls the connector makes.
+- Robottino does not store your conversations with Claude; it receives only the API calls the connector makes, and
+  keeps what they change as the portal does.
 - Privacy policy: https://www.robottino.ai/en/privacy/ — Terms: https://www.robottino.ai/en/terms/
 
 ## Support

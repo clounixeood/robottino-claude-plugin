@@ -1,6 +1,6 @@
 ---
 name: robottino-webhooks
-description: Receive Robottino phone system events (calls inbound, answered, missed, ended, queue abandon/timeout, operator login/pause/outcome, IVR keys, callbacks, WhatsApp messages) with webhooks, verify the Robottino-Signature header, and build a receiver endpoint. Use when integrating real-time call events into a CRM, helpdesk, database or automation.
+description: Receive Robottino phone system events (calls inbound, answered, missed, ended, queue abandon/timeout, operators' calls and outcomes, IVR keys, callbacks, WhatsApp messages) with webhooks, verify the Robottino-Signature header, and build a receiver endpoint. Use when integrating real-time call events into a CRM, helpdesk, database or automation.
 ---
 
 # Robottino webhooks

@@ -27,7 +27,7 @@ caller (`contact`, `call`) and the `operator`: look the number up in the CRM and
 ## Logging calls
 
 - Subscribe to `call.ended` (every call) and `operator.call_outcome` (the outcome the operator chose).
-- Then `GET /v1/calls/{id}` for direction, numbers, times, duration, queue, operator and outcome.
+- Then `GET /v1/calls/{id}` for direction, numbers, times, talk time, campaign and outcome.
 - Missed calls: `call.missed` / `queue.call_abandoned`, ideal for a "call back" task.
 
 ## Contacts
