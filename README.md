@@ -1,6 +1,6 @@
 # Robottino for Claude
 
-Run your [Robottino](https://www.robottino.ai) cloud phone system from Claude: read calls and reports, change queues,
+Run your [Robottino](https://www.robottino.ai) cloud phone system from Claude: read call reports, change queues,
 operators, numbers and opening hours, send SMS and WhatsApp messages and, for wholesalers, manage customers and their
 credit.
 
@@ -11,12 +11,11 @@ holiday mode" — and Claude acts on your account through the official Robottino
 ## What it reads
 
 - How many callers are waiting or talking in each queue right now.
-- Call history and reports: calls received, answered and missed, waiting and talking times, in total, per day or per
-  queue.
-- Queues, operators (name, extension, email, settings), numbers, switches, opening hours, campaigns, lead lists,
-  phonebooks and contacts.
-- WhatsApp and SMS conversations and their messages.
-- Charges to the account; wholesalers also their customers, their credit, price lists and usage.
+- Call reports: calls received, answered and missed, waiting and talking times, as totals, per day or per queue.
+- Queues, operators (name, extension, email, settings), numbers, switches, opening hours, campaigns and their lists
+  (names and settings), phonebooks and contacts.
+- Charges to the account (what was charged, when and how much); wholesalers also their customers, their credit, price
+  lists and usage.
 
 ## What it can do in your name
 
@@ -41,7 +40,6 @@ Each of these runs as soon as Claude calls the tool, with the access of the pers
 **Delete**
 
 - Operators, queues and contacts.
-- A lead of a campaign list.
 - A closing day, and an operator from a queue.
 
 Deleting cannot be undone. An operator or queue that a number, voice menu or other destination still sends calls to
@@ -68,6 +66,10 @@ is not deleted (the answer lists what uses it).
 - No recordings: it cannot record, listen to or transcribe calls, and has no access to recordings or live call audio.
 - It does not show what each operator is doing: not whether an operator is on pause, not its calls or talking time,
   not which operator handled a call or wrote a message.
+- It does not show anything about the people who call the account, are called by it or write to it. The connector
+  cannot list or open single calls, read WhatsApp or SMS conversations or messages, or see the people in campaign
+  lists; calls appear only as counts, and charges without the phone number they are about. Those people are not told
+  that the account is connected to Claude, and for this reason the connector reads nothing about them.
 
 Only send messages to people who have a relationship with your business and agreed to be contacted.
 

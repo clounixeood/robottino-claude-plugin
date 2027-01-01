@@ -9,8 +9,8 @@
     {
       "name": "robottino",
       "source": "./plugins/robottino",
-      "description": "Run your Robottino cloud phone system from Claude: read calls and reports, change queues, operators, numbers and opening hours, send SMS and WhatsApp messages, delete records and, for wholesalers, manage customers and their credit.",
-      "version": "1.3.0"
+      "description": "Run your Robottino cloud phone system from Claude: read call reports, change queues, operators, numbers and opening hours, send SMS and WhatsApp messages, delete records and, for wholesalers, manage customers and their credit.",
+      "version": "1.4.0"
     }
   ]
 }
